@@ -1,0 +1,317 @@
+:root {
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --paper: #f6f1e8;
+  --card: #fffdf9;
+  --line: #e4d9c8;
+  --accent: #8b3a2a;
+  --accent-soft: #f3e4dc;
+  --booked: #1f5c45;
+  --booked-soft: #dceee6;
+  --open: #8a5a12;
+  --open-soft: #f6ead3;
+  --shadow: 0 10px 30px rgba(28, 25, 21, 0.06);
+  --radius: 18px;
+  --max: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible,
+.days a:focus-visible {
+  outline: 3px solid #c46a4a;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.hero,
+main,
+.foot,
+.days {
+  width: min(100% - 1.5rem, var(--max));
+  margin-inline: auto;
+}
+
+.hero {
+  padding: 1.75rem 0 1.25rem;
+}
+
+.eyebrow,
+.day-kicker,
+.stay-label,
+.time,
+.tz,
+.badge,
+.days a,
+.ext {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 10vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.dates {
+  margin: 0.7rem 0 0.15rem;
+  font-size: 1.15rem;
+}
+
+.tz,
+.note,
+.place,
+.foot {
+  color: var(--muted);
+}
+
+.tz {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.stay {
+  margin-top: 1.15rem;
+  padding: 1rem 1.05rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stay-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stay-name {
+  margin: 0.2rem 0 0;
+  font-size: 1.25rem;
+}
+
+.stay-address,
+.note,
+.place {
+  margin: 0.25rem 0 0;
+}
+
+.note {
+  font-size: 0.95rem;
+}
+
+.days {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+  padding: 0.65rem 0;
+  background: color-mix(in srgb, var(--paper) 92%, white);
+  backdrop-filter: blur(10px);
+}
+
+.days a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f6f1e8;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.day {
+  padding: 1.4rem 0 0.4rem;
+  scroll-margin-top: 4.6rem;
+}
+
+.day-head h2 {
+  margin: 0.1rem 0 0.9rem;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+
+.day-kicker {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.stop {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.time {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.95rem 1rem 1.05rem;
+  box-shadow: var(--shadow);
+}
+
+.booked .card {
+  border-color: #b7d4c6;
+}
+
+.jazz .card {
+  border-color: #e4c98d;
+}
+
+.card h3,
+.option h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.card p,
+.option p {
+  margin: 0.4rem 0 0;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge.booked {
+  background: var(--booked-soft);
+  color: var(--booked);
+}
+
+.badge.open {
+  background: var(--open-soft);
+  color: var(--open);
+}
+
+.places,
+.plain {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.places li,
+.plain li {
+  margin: 0.3rem 0;
+}
+
+.option {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.ext {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.foot {
+  padding: 1.5rem 0 2.25rem;
+  font-size: 0.92rem;
+}
+
+.foot p {
+  margin: 0.35rem 0 0;
+}
+
+@media (min-width: 640px) {
+  .stop {
+    grid-template-columns: 7.4rem 1fr;
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .time {
+    padding-top: 1.05rem;
+  }
+}
