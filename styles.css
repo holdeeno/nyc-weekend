@@ -38,7 +38,8 @@ a {
 }
 
 a:focus-visible,
-.days a:focus-visible {
+.days a:focus-visible,
+.locate-btn:focus-visible {
   outline: 3px solid #c46a4a;
   outline-offset: 3px;
 }
@@ -138,8 +139,63 @@ h1 {
 
 .stay-address,
 .note,
-.place {
+.place,
+.distance {
   margin: 0.25rem 0 0;
+}
+
+.locate {
+  margin-top: 0.85rem;
+  padding: 1rem 1.05rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.locate-copy,
+.locate-status,
+.locate-summary p,
+.locate-summary li {
+  margin: 0.35rem 0 0;
+}
+
+.locate-copy,
+.locate-status,
+.distance {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.locate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f6f1e8;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.locate-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.locate-summary {
+  margin-top: 0.7rem;
+}
+
+.locate-summary ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
 }
 
 .note {
@@ -227,6 +283,26 @@ h1 {
 
 .jazz .card {
   border-color: #e4c98d;
+}
+
+.optional .card {
+  border-style: dashed;
+}
+
+.optional.closest .card,
+.card.closest {
+  border-style: solid;
+  border-color: #c46a4a;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+.actions .ext {
+  margin: 0;
 }
 
 .card h3,
